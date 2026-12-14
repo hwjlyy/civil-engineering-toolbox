@@ -1,0 +1,14 @@
+# OS / editor noise
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+
+# Logs & local env
+*.log
+.env
+.env.*
+
+# Dependencies (none required, but keep them out if added locally)
+node_modules/

@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>土木小工具箱 Civil Tools CN — 横道图 · 网络图关键线路 · 工程量计算</title>
+  <meta name="description" content="免费开源的土木工程小工具：施工进度横道图、双代号/单代号网络图关键线路（CPM）计算、混凝土/土方放坡/钢筋重量计算。纯静态页面，可离线使用。">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="hero">
+    <div class="wrap">
+      <p class="hero-badge">开源 · 免费 · 无需安装 · 可离线使用</p>
+      <h1>🏗️ 土木小工具箱</h1>
+      <p class="hero-sub">Civil Tools CN — 给土木学生和现场工程师的三个顺手小工具</p>
+      <nav class="hero-nav" aria-label="工具导航">
+        <a href="#gantt">📊 施工横道图</a>
+        <a href="#cpm">🕸️ 网络图关键线路</a>
+        <a href="#calc">🧮 工程量小计算</a>
+      </nav>
+      <p class="hero-note">所有计算都在你的浏览器里完成，不上传任何数据。改完表格，图和结果立刻刷新。</p>
+    </div>
+  </header>
+
+  <main class="wrap">
+
+    <!-- ================= 1. Gantt ================= -->
+    <section id="gantt" class="card">
+      <div class="card-head">
+        <h2>📊 施工进度横道图</h2>
+        <p>填工作名称、开始日期和持续天数，下方自动画出横道图。进度 % 可选填，条纹部分表示已完成。</p>
+      </div>
+
+      <div class="table-scroll">
+        <table class="edit-table" id="ganttTable">
+          <thead>
+            <tr>
+              <th>工作名称</th>
+              <th>开始日期</th>
+              <th>持续（天）</th>
+              <th>完成日期</th>
+              <th>进度 %</th>
+              <th><span class="sr-only">操作</span></th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+
+      <div class="actions no-print">
+        <button type="button" class="btn" id="ganttAdd">＋ 添加工作</button>
+        <button type="button" class="btn btn-ghost" id="ganttSample">恢复示例</button>
+        <button type="button" class="btn btn-ghost" id="ganttCsv">⬇ 导出 CSV</button>
+        <button type="button" class="btn btn-ghost" id="ganttPrint">🖨 打印横道图</button>
+      </div>
+      <p class="error" id="ganttError" role="alert" hidden></p>
+
+      <div class="gantt-chart" id="ganttChart" aria-label="横道图"></div>
+      <p class="hint" id="ganttSummary"></p>
+    </section>
+
+    <!-- ================= 2. CPM ================= -->
+    <section id="cpm" class="card">
+      <div class="card-head">
+        <h2>🕸️ 网络图关键线路计算（CPM）</h2>
+        <p>
+          填编号、持续时间和紧前工作编号（多个用逗号分隔，如 <code>B,C</code>），自动算出
+          ES / EF / LS / LF / 总时差，并把关键线路标红。总时差为 0 的工作就是关键工作，
+          拖延任何一项都会拖延总工期。
+        </p>
+      </div>
+
+      <div class="table-scroll">
+        <table class="edit-table" id="cpmTable">
+          <thead>
+            <tr>
+              <th>编号</th>
+              <th>工作名称</th>
+              <th>持续（天）</th>
+              <th>紧前工作</th>
+              <th><span class="sr-only">操作</span></th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+
+      <div class="actions no-print">
+        <button type="button" class="btn" id="cpmAdd">＋ 添加工作</button>
+        <button type="button" class="btn btn-ghost" id="cpmSample">恢复示例</button>
+      </div>
+      <p class="error" id="cpmError" role="alert" hidden></p>
+
+      <div id="cpmResult" hidden>
+        <p class="cpm-summary" id="cpmSummary"></p>
+        <div class="network-scroll">
+          <div id="networkChart" aria-label="单代号网络图"></div>
+        </div>
+        <div class="table-scroll">
+          <table class="result-table" id="cpmResultTable">
+            <thead>
+              <tr>
+                <th>编号</th><th>工作名称</th><th>持续</th>
+                <th>ES<br><small>最早开始</small></th>
+                <th>EF<br><small>最早完成</small></th>
+                <th>LS<br><small>最迟开始</small></th>
+                <th>LF<br><small>最迟完成</small></th>
+                <th>总时差</th><th>关键工作</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        <p class="hint">
+          怎么读：ES = 所有紧前工作 EF 的最大值；EF = ES + 持续时间；
+          LF = 所有紧后工作 LS 的最小值；LS = LF − 持续时间；总时差 = LS − ES。
+        </p>
+      </div>
+    </section>
+
+    <!-- ================= 3. Calculators ================= -->
+    <section id="calc" class="card">
+      <div class="card-head">
+        <h2>🧮 常用工程量小计算</h2>
+        <p>三个最常用的小公式，输入即算，公式和单位都写在旁边，方便核对。</p>
+      </div>
+
+      <div class="calc-grid">
+        <article class="calc-box">
+          <h3>混凝土方量</h3>
+          <p class="formula">V = 长 × 宽 × 厚 × 块数</p>
+          <label>长 L（m）<input type="number" id="concL" value="6" min="0" step="any"></label>
+          <label>宽 W（m）<input type="number" id="concW" value="4" min="0" step="any"></label>
+          <label>厚 T（m）<input type="number" id="concT" value="0.15" min="0" step="any"></label>
+          <label>块数（块）<input type="number" id="concN" value="1" min="0" step="any"></label>
+          <p class="calc-result" id="concResult"></p>
+        </article>
+
+        <article class="calc-box">
+          <h3>土方放坡方量（基坑）</h3>
+          <p class="formula">V = h/3 × (S<sub>底</sub> + S<sub>顶</sub> + √(S<sub>底</sub>·S<sub>顶</sub>))</p>
+          <label>坑底长（m）<input type="number" id="earthL" value="10" min="0" step="any"></label>
+          <label>坑底宽（m）<input type="number" id="earthW" value="8" min="0" step="any"></label>
+          <label>挖深 h（m）<input type="number" id="earthH" value="3" min="0" step="any"></label>
+          <label>放坡系数 m（水平 : 垂直 = m : 1）
+            <input type="number" id="earthM" value="0.5" min="0" step="any">
+          </label>
+          <p class="calc-result" id="earthResult"></p>
+        </article>
+
+        <article class="calc-box">
+          <h3>钢筋重量</h3>
+          <p class="formula">每米重量 = 0.00617 × d²（kg/m，d 为直径 mm）</p>
+          <label>钢筋直径 d（mm）<input type="number" id="rebarD" value="16" min="0" step="any"></label>
+          <label>单根长度（m）<input type="number" id="rebarL" value="9" min="0" step="any"></label>
+          <label>根数（根）<input type="number" id="rebarN" value="100" min="0" step="any"></label>
+          <p class="calc-result" id="rebarResult"></p>
+        </article>
+      </div>
+      <p class="hint">提示：实际工程量还要考虑损耗、搭接、锚固、工作面等，本工具只做理论值速算，不能替代正式算量。</p>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap">
+      <p>土木小工具箱 Civil Tools CN · MIT 开源协议 · 纯静态页面，下载下来双击 <code>index.html</code> 也能离线用。</p>
+      <p>觉得好用，欢迎在 GitHub 上点个 ⭐ Star，也欢迎提 Issue 和 PR 一起完善。</p>
+    </div>
+  </footer>
+
+  <script src="cpm.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
