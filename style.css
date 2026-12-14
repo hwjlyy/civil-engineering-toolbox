@@ -64,7 +64,10 @@ body {
 .card-head p { margin: 0 0 18px; color: var(--muted); }
 .card-head code { background: var(--blue-soft); padding: 1px 6px; border-radius: 6px; }
 
-.table-scroll { overflow-x: auto; }
+/* position:relative keeps absolutely-positioned descendants (e.g. .sr-only
+   in table headers) inside the scroll box; without it they escape and the
+   whole page scrolls sideways on phones. */
+.table-scroll { overflow-x: auto; position: relative; }
 table { border-collapse: collapse; width: 100%; }
 th, td { border-bottom: 1px solid var(--line); padding: 8px 10px; text-align: left; }
 thead th { background: var(--blue-soft); color: var(--blue-dark); font-size: 14px; white-space: nowrap; }
@@ -108,7 +111,7 @@ thead th { background: var(--blue-soft); color: var(--blue-dark); font-size: 14p
 .hint { color: var(--muted); font-size: 13.5px; margin: 14px 0 0; }
 
 /* ---------- Gantt ---------- */
-.gantt-chart { margin-top: 20px; overflow-x: auto; }
+.gantt-chart { margin-top: 20px; overflow-x: auto; position: relative; }
 .gantt-inner { min-width: 560px; }
 .gantt-axis { position: relative; height: 26px; margin-left: 150px; border-bottom: 1px solid var(--line); }
 .gantt-axis span {
@@ -144,7 +147,7 @@ thead th { background: var(--blue-soft); color: var(--blue-dark); font-size: 14p
   padding: 12px 16px; margin: 18px 0; font-size: 15.5px;
 }
 .cpm-summary .path { color: var(--red); font-weight: 700; }
-.network-scroll { overflow-x: auto; margin-bottom: 18px; }
+.network-scroll { overflow-x: auto; margin-bottom: 18px; position: relative; }
 #networkChart svg { display: block; margin: 0 auto; }
 .node-rect { fill: #fff; stroke: var(--blue); stroke-width: 1.6; rx: 9; }
 .node-rect.critical { fill: var(--red-soft); stroke: var(--red); stroke-width: 2.4; }
