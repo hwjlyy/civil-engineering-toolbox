@@ -1,4 +1,4 @@
-# 🏗️ 土木小工具箱 Civil Tools CN
+# 🏗️ 土木工程小工具箱｜横道图·网络图·工程量速算
 
 > 给土木学生和现场工程师的三个顺手小工具：**施工横道图**、**网络图关键线路计算**、**常用工程量速算**。
 > 纯静态页面，打开就能用，不用安装、不用注册、不用联网，数据不出浏览器。
@@ -9,7 +9,7 @@
 
 ## 🌐 在线体验
 
-**👉 https://hwjlyy.github.io/civil-tools-cn/**
+**👉 https://hwjlyy.github.io/civil-engineering-toolbox/**
 >
 > 也可以把本仓库下载下来，双击 `index.html` 离线使用，功能完全一样。
 
@@ -45,7 +45,7 @@
 
 ## 🚀 怎么用
 
-**方式一：在线用**——打开 https://hwjlyy.github.io/civil-tools-cn/ 即可。
+**方式一：在线用**——打开 https://hwjlyy.github.io/civil-engineering-toolbox/ 即可。
 
 **方式二：离线用**——下载本仓库，解压后双击 `index.html`。
 整个项目没有任何外部依赖（无 CDN、无框架、无构建步骤），
@@ -77,7 +77,7 @@ node --test tests/cpm.test.js
 ## 🗂️ 项目结构
 
 ```
-civil-tools-cn/
+civil-engineering-toolbox/
 ├── index.html        # 页面结构
 ├── style.css         # 样式（含打印样式）
 ├── app.js            # 页面交互：横道图、网络图绘制、计算器
@@ -108,4 +108,4 @@ civil-tools-cn/
 
 ## 📄 开源协议
 
-[MIT](LICENSE) © Civil Tools CN contributors
+[MIT](LICENSE) © Civil Engineering Toolbox contributors
